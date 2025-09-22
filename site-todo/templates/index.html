@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <title>TodoList do Samuel</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='basico.css')}}">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  </head>
+  <body>
+    <a href="{{ url_for('novaTarefa')}}">
+      <button type="button" name="bt_novatarefa">Nova Tarefa</button><br><br>
+    </a>
+    <div>
+      <form action="{{ url_for('filtrar') }}" method="POST">
+        <button type="submit" name="filtro" value="concluidas">Mostrar Concluídas</button>
+        <button type="submit" name="filtro" value="nao_concluidas">Mostrar Não Concluídas</button>
+        <button type="submit" name="filtro" value="todas">Mostrar Todas</button>
+      </form>
+    </div>
+    <div class="quadro-tarefas">
+    {% for tarefa in tarefas %}
+      <div class="tarefa">
+        <fieldset>
+          <p><strong>Título: </strong><label for="titulo">{{ tarefa["titulo"] }}</label></p>
+          <p><strong>Descrição: </strong><label for="descricao">{{ tarefa["desc"] }}</p>
+          <p><strong>Data: </strong><label for="data">{{ tarefa["data"] }}</label></p>
+          <button onclick="document.getElementById('{{ tarefa["id"] }}').style.display='block'" class="w3-button w3-black">Detalhes</button>
+          <div id="{{ tarefa["id"] }}" class="w3-modal">
+            <div class="w3-modal-content">
+              <div class="w3-container">
+                <span onclick="document.getElementById('{{ tarefa["id"] }}').style.display='none'" class="w3-button w3-display-topright">&times;</span>
+                <p><strong>Título: </strong><label for="titulo">{{ tarefa["titulo"] }}</label></p>
+                <p><strong>Descrição: </strong><label for="descricao">{{ tarefa["desc"] }}</p>
+                <p><strong>Data: </strong><label for="data">{{ tarefa["data"] }}</label></p>
+                <form action="{{ url_for('tarefa_acao')}}" method="POST">
+                  <div>
+                    <button name="bt_editatarefa" value="{{ tarefa }}" class="w3-button w3-black">Editar Tarefa</button>
+                    <button name="bt_apagatarefa" value="{{ tarefa }}" class="w3-button w3-black">Apagar Tarefa</button>
+                    <button name="bt_concluitarefa" value="{{ tarefa }}" class="w3-button w3-black">Concluir Tarefa</button><br><br>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    {% endfor %}
+    </div>
+  </body>
+</html>

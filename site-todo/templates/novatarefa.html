@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <title>Nova Tarefa</title>
+    <meta charset="utf-8">
+  </head>
+  <body>
+    <h1>Criar Nova Tarefa<h1>
+    
+    <form action="{{ url_for('criarTarefaView')}}" method="POST">
+        <fieldset>
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" name="titulo" required><br><br>
+            <label for="descricao">Descrição:</label>
+            <input type="text" id="descricao" name="descricao" required><br><br>
+            <label for="titulo">Data:</label>
+            <input type="date" id="data" name="data" required><br><br>
+            <button type="submit" name="bt_novatarefa">Criar Tarefa</button>
+        </fieldset>
+  </body>
+</html>

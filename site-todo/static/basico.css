@@ -1,0 +1,15 @@
+.quadro-tarefas {
+    display: flex;
+    flex-wrap: wrap;      /* quebra linha se não couber */
+    gap: 15px;            /* espaço entre cards */
+    max-height: 500px;    /* altura fixa */
+    overflow-y: auto;     /* barra de rolagem interna */
+    padding: 10px;
+  }
+  
+.tarefa {
+    flex: 0 0 200px;      /* largura fixa de cada card */
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 6px;
+  }

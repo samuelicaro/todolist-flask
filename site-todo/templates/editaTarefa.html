@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <title>TodoList do Samuel</title>
+    <meta charset="utf-8">
+  </head>
+  <body>
+    <h1>Editar Tarefa<h1>
+    
+    <form action="{{ url_for('editarTarefaView')}}" method="POST">
+        <fieldset>
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" name="titulo" value="{{ tarefa["titulo"] }}" required><br><br>
+            <label for="descricao">Descrição:</label>
+            <input type="text" id="descricao" name="descricao" value="{{ tarefa["desc"] }}" required><br><br>
+            <label for="titulo">Data:</label>
+            <input type="date" id="data" name="data" value="{{ tarefa["data"] }}" required><br><br>
+            <button type="submit" name="bt_editatarefa" value="{{ tarefa }}">Atualizar Tarefa</button>
+        </fieldset>
+    </form>
+  </body>
+</html>
